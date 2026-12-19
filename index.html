@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#161b32"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png"><title>Dayspace</title>
+<style>
+*{box-sizing:border-box} :root{color-scheme:light;--bg:#e8eefa;--glow:#bbc8ff;--panel:#ffffffb8;--ink:#19223a;--muted:#596780;--accent:#5264db;--line:#ffffffb0;--radius:22px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+body{margin:0;background:radial-gradient(ellipse at 90% 0%,var(--glow),transparent 55%),var(--bg);color:var(--ink);min-height:100vh;padding:env(safe-area-inset-top) 18px env(safe-area-inset-bottom);transition:background .35s,color .35s}
+body[data-theme="Aurora"]{--bg:#e0f3ed;--glow:#82cdbb;--accent:#167d70}body[data-theme="Sunset"]{--bg:#fff0e2;--glow:#ffb4ac;--accent:#b74c68}body[data-theme="White"]{--bg:#f5f5f7;--glow:#e3e3e8;--accent:#465fc4}body[data-theme="Neon"]{--bg:#e8e0ff;--glow:#c49eff;--accent:#7542c8}
+body.dark{color-scheme:dark;--bg:#111525;--glow:#303c70;--panel:#242a40bc;--ink:#f3f5ff;--muted:#adb8d0;--line:#ffffff20;--accent:#a2adff}body.dark[data-theme="Aurora"]{--glow:#18584e;--accent:#74dfc6}body.dark[data-theme="Sunset"]{--glow:#673545;--accent:#ff9fba}body.dark[data-theme="Neon"]{--glow:#542a78;--accent:#d5a0ff}body.dark[data-theme="White"]{--glow:#35394a;--accent:#aabfff}
+main{max-width:1100px;margin:auto;padding:32px 0 50px}header,.row,.bar{display:flex;align-items:center;justify-content:space-between;gap:10px}header{flex-wrap:wrap;margin-bottom:24px}h1{font-size:clamp(32px,6vw,54px);letter-spacing:-.06em;margin:0}h2{font-size:20px;letter-spacing:-.035em;margin:0}p{margin:6px 0}.muted,small{color:var(--muted)}button,select,input{font:inherit;color:inherit}button,select,input{border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:9px 12px}button{cursor:pointer;touch-action:manipulation}button:active{transform:scale(.96)}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent)}.bar{flex-wrap:wrap;justify-content:flex-start}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;grid-auto-flow:dense}.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:0 12px 32px #18254913;backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);min-width:0;animation:appear .35s cubic-bezier(.2,.8,.2,1)}.medium,.large{grid-column:span 2}.large{min-height:320px}.cardhead{margin-bottom:14px}.gear{padding:5px 9px}.big{font-size:clamp(30px,7vw,68px);font-weight:700;letter-spacing:-.065em;line-height:1.1}.pill{border-radius:99px;padding:5px 10px;background:var(--accent);color:var(--bg);font-size:12px}.tabs{display:flex;gap:6px;margin-bottom:12px}.tabs button[aria-selected="true"]{border-color:var(--accent);color:var(--accent)}.item{padding:11px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}.item:last-child{border:0}.actions{display:flex;gap:6px;flex-wrap:wrap}.track{height:9px;background:#8883;border-radius:9px;overflow:hidden;margin:12px 0}.fill{height:100%;background:var(--accent);border-radius:9px}.clockface{width:160px;height:160px;border:3px solid var(--accent);border-radius:50%;position:relative;margin:12px auto;background:var(--panel)}.hand{position:absolute;bottom:50%;left:50%;transform-origin:bottom center;border-radius:8px;background:var(--ink)}.flip{display:inline-block;background:var(--ink);color:var(--bg);border-radius:10px;padding:4px 9px;margin:2px}.chart{display:flex;height:12px;border-radius:10px;overflow:hidden;margin:12px 0}.editrow{display:flex;gap:5px;flex-wrap:wrap;margin-top:12px}.editrow button{font-size:12px}.active{border-left:4px solid var(--accent);padding-left:10px}dialog{width:min(440px,92vw);border:1px solid var(--line);border-radius:22px;background:var(--bg);color:var(--ink);box-shadow:0 20px 70px #0004}dialog::backdrop{background:#151b3870;backdrop-filter:blur(5px)}form{display:grid;gap:10px}label{display:grid;gap:4px;font-size:14px}input,select{min-width:0;max-width:100%}.notice{color:var(--muted);font-size:13px}.hidden{display:none!important}@keyframes appear{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}@media(min-width:760px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.large{grid-row:span 2}main{padding-top:55px}}@media(max-width:440px){body{padding-left:12px;padding-right:12px}.card{padding:14px}.small{grid-column:span 2}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.card{ -webkit-touch-callout:none;user-select:none;touch-action:manipulation;position:relative}
+.card.jiggle{animation:jiggle .22s ease-in-out infinite alternate}
+@keyframes jiggle{from{transform:rotate(-.6deg)}to{transform:rotate(.6deg)}}
+.draghandle,.planhandle,.resizehandle{touch-action:none;cursor:grab}
+.plan{position:relative;border-left:4px solid var(--accent);padding:10px 12px;margin:6px 0;border-radius:10px;background:#8881}
+.resizehandle{height:12px;display:grid;place-items:center;margin-top:4px}
+.resizehandle:after{content:"";width:32px;height:4px;border-radius:4px;background:var(--muted)}
+.localtools{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.card[data-local="Aurora"]{--accent:#168b79}.card[data-local="Sunset"]{--accent:#b74c68}.card[data-local="White"]{--accent:#465fc4}.card[data-local="Neon"]{--accent:#854bd8}
+.mail-link{display:inline-block;border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:9px 12px;color:var(--ink);text-decoration:none}.mail-link:focus-visible{outline:2px solid var(--accent)}
+</style></head><body><main><header><div><p class="muted" id="today"></p><h1>Dayspace</h1></div><div class="bar"><select id="theme" aria-label="Theme"></select><button id="mode">◐ Mode</button><button id="edit">Edit</button><button id="add">＋ Widget</button><button id="backup">Backup</button><button id="install" hidden>Install app</button><a class="mail-link" href="gmail.html">Mail</a></div></header><section id="grid" class="grid"></section></main><dialog id="dialog"></dialog><script>
+/* 1. Configuration and persistence */
+const CONFIG={clientId:"YOUR_CLIENT_ID.apps.googleusercontent.com",refreshMinutes:5,currency:"INR"};
+const $=s=>document.querySelector(s), themes=["Midnight","Aurora","Sunset","White","Neon"];
+const dateKey=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,"0"),String(d.getDate()).padStart(2,"0")].join("-");
+const defaults={theme:"Midnight",mode:"system",layout:["clock","mail","budget","planner"].map(id=>({id,size:"medium",theme:"",hidden:false})),clock:{style:"bold",hour24:false,zone:""},mail:{labels:["Personal","Work"],minutes:CONFIG.refreshMinutes},budget:{limit:50000,currency:CONFIG.currency,entries:[]},plans:[],templates:{}};
+let state;try{state=JSON.parse(localStorage.getItem("dayspace-v1"))||structuredClone(defaults)}catch{state=structuredClone(defaults)}
+const save=()=>localStorage.setItem("dayspace-v1",JSON.stringify(state));
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const uid=()=>crypto.randomUUID?crypto.randomUUID():Date.now()+Math.random();
+const opts=(arr,val)=>arr.map(x=>'<option '+(x===val?'selected':'')+' value="'+esc(x)+'">'+esc(x)+'</option>').join("");
+let editing=false,tab="a";
+function modal(title,html,submit){const d=$("#dialog");d.innerHTML='<form><div class="row"><h2>'+esc(title)+'</h2><button type="button" id="close">✕</button></div>'+html+(submit?'<button type="submit">Save</button>':'')+'</form>';d.querySelector("#close").onclick=()=>d.close();d.querySelector("form").onsubmit=e=>{e.preventDefault();if(submit){submit(new FormData(e.target));d.close();save();render()}};d.showModal();return d}
+const field=(label,name,value,type="text")=>'<label>'+esc(label)+'<input required type="'+type+'" name="'+name+'" value="'+esc(value)+'"></label>';
+function appearance(){document.querySelector('meta[name="theme-color"]').content=({Midnight:"#161b32",Aurora:"#18584e",Sunset:"#673545",White:"#e3e3e8",Neon:"#542a78"})[state.theme];document.body.dataset.theme=state.theme;document.body.classList.toggle("dark",state.mode==="dark"||(state.mode==="system"&&matchMedia("(prefers-color-scheme: dark)").matches));$("#theme").value=state.theme}
+$("#theme").innerHTML=opts(themes,state.theme);$("#theme").onchange=e=>{state.theme=e.target.value;save();appearance()};$("#mode").onclick=()=>modal("Appearance",'<label>Mode<select name="mode">'+opts(["system","light","dark"],state.mode)+'</select></label>',f=>{state.mode=f.get("mode");appearance()});matchMedia("(prefers-color-scheme: dark)").addEventListener("change",appearance);
+/* 2. Widget registry. Each widget provides render, settings and onTick. */
+const WIDGET_REGISTRY={};
+function register(w){WIDGET_REGISTRY[w.id]=w}
+const categories=["Food","Travel","Bills","Shopping","Custom"], colors=["#ef855b","#5d9fea","#9b78db","#e45d94","#5fae87"], icons=["🍜","🚆","🧾","🛍","✦"];
+const money=n=>new Intl.NumberFormat(undefined,{style:"currency",currency:state.budget.currency,maximumFractionDigits:0}).format(n);
+register({id:"clock",name:"Clock",sizes:["small","medium","large"],render(){return '<div id="clockface"></div><p class="muted" id="clockdate"></p>'},settings(){const c=state.clock;modal("Clock settings",'<label>Style<select name="style">'+opts(["analog","minimal","bold","flip"],c.style)+'</select></label><label>Format<select name="format">'+opts(["12h","24h"],c.hour24?"24h":"12h")+'</select></label>'+field("Second time zone (optional IANA name)","zone",c.zone||"").replace(" required",""),f=>{const z=f.get("zone");if(z){try{new Intl.DateTimeFormat("en",{timeZone:z})}catch{alert("Invalid time zone");return}}Object.assign(c,{style:f.get("style"),hour24:f.get("format")==="24h",zone:z})})},onTick(){const el=$("#clockface");if(!el)return;const d=new Date(),c=state.clock;let time=d.toLocaleTimeString("en-US",{hour:"2-digit",minute:"2-digit",hour12:!c.hour24});if(c.style==="analog"){let s=d.getSeconds()+d.getMilliseconds()/1000;el.innerHTML='<div class="clockface">'+[[d.getHours()*30+d.getMinutes()/2,5,38],[d.getMinutes()*6+s/10,3,52],[s*6,2,60]].map(([a,w,h],i)=>'<i class="hand" style="width:'+w+'px;height:'+h+'px;transform:translateX(-50%) rotate('+a+'deg);background:'+(i===2?'var(--accent)':'var(--ink)')+'"></i>').join("")+'</div>'}else if(c.style==="flip"){el.innerHTML='<div class="big">'+time.split(" ")[0].split(":").map(x=>'<span class="flip">'+x+'</span>').join(":")+' <small>'+esc(time.split(" ")[1]||"")+'</small></div>'}else el.innerHTML='<div class="big" style="font-weight:'+(c.style==="minimal"?400:750)+'">'+esc(time)+'</div>';$("#clockdate").textContent=d.toLocaleDateString(undefined,{weekday:"long",month:"long",day:"numeric"})+(c.zone?" · "+d.toLocaleTimeString([],{timeZone:c.zone,hour:"2-digit",minute:"2-digit"}):"")}});
+register({id:"mail",name:"Gmail",sizes:["small","medium","large"],render(){return '<div id="mailbody"></div>'},settings(){modal("Mail settings",field("Account A label","a",state.mail.labels[0])+field("Account B label","b",state.mail.labels[1])+field("Refresh minutes","minutes",state.mail.minutes,"number"),f=>{state.mail.labels=[f.get("a"),f.get("b")];state.mail.minutes=Math.max(1,Number(f.get("minutes")))})},onTick(){}});
+register({id:"budget",name:"Budget",sizes:["small","medium","large"],render(){const b=state.budget,m=dateKey(new Date()).slice(0,7),entries=b.entries.filter(e=>e.date.startsWith(m)),spent=entries.filter(e=>e.type==="Expense").reduce((s,e)=>s+e.amount,0),income=entries.filter(e=>e.type==="Income").reduce((s,e)=>s+e.amount,0),pct=b.limit?spent/b.limit*100:0;return '<p class="muted">Remaining this month</p><div class="big">'+esc(money(b.limit+income-spent))+'</div><div class="track"><div class="fill" style="width:'+Math.min(100,pct)+'%;background:'+(pct>=100?'#df4356':pct>=80?'#e39a36':'var(--accent)')+'"></div></div><small>'+Math.round(pct)+'% of budget spent</small><div class="chart">'+categories.map((c,i)=>'<span style="background:'+colors[i]+';width:'+(spent?entries.filter(e=>e.type==="Expense"&&e.category===c).reduce((s,e)=>s+e.amount,0)/spent*100:0)+'%"></span>').join("")+'</div><div class="actions"><button onclick="entryForm()">＋ Entry</button><button onclick="historyView()">History</button></div>'},settings(){modal("Budget settings",field("Monthly limit","limit",state.budget.limit,"number")+'<label>Currency<select name="currency">'+opts(["INR","USD","EUR","GBP","CAD","AUD"],state.budget.currency)+'</select></label>',f=>{state.budget.limit=Math.max(0,+f.get("limit"));state.budget.currency=f.get("currency")})},onTick(){}});
+function entryForm(id){const e=state.budget.entries.find(x=>x.id===id)||{type:"Expense",amount:"",category:"Food",note:"",date:dateKey(new Date())};modal("Budget entry",'<label>Type<select name="type">'+opts(["Expense","Income"],e.type)+'</select></label>'+field("Amount","amount",e.amount,"number")+'<label>Category<select name="category">'+opts(categories,e.category)+'</select></label>'+field("Note","note",e.note||"Entry")+field("Date","date",e.date,"date"),f=>{const v={id:id||uid(),type:f.get("type"),amount:Math.max(0,+f.get("amount")),category:f.get("category"),note:f.get("note"),date:f.get("date")};state.budget.entries=state.budget.entries.filter(x=>x.id!==id);state.budget.entries.push(v)})}
+function historyView(){const d=modal("Budget history",'<label>Month<input type="month" id="month" value="'+dateKey(new Date()).slice(0,7)+'"></label><div id="history"></div><button type="button" id="csv">Export CSV</button>');function show(){const list=state.budget.entries.filter(e=>e.date.startsWith(d.querySelector("#month").value));d.querySelector("#history").innerHTML=list.map(e=>'<div class="item">'+esc(e.date+" · "+e.note+" · "+money(e.amount))+'<div class="actions"><button onclick="document.querySelector(\'#dialog\').close();entryForm(\''+e.id+'\')">Edit</button><button onclick="state.budget.entries=state.budget.entries.filter(x=>x.id!==\''+e.id+'\');save();render();document.querySelector(\'#dialog\').close();historyView()">Delete</button></div></div>').join("")||"No entries"}d.querySelector("#month").onchange=show;d.querySelector("#csv").onclick=()=>download("budget.csv",["date,type,category,amount,note",...state.budget.entries.filter(e=>e.date.startsWith(d.querySelector("#month").value)).map(e=>[e.date,e.type,e.category,e.amount,e.note].map(x=>'"'+String(x).replace(/"/g,'""')+'"').join(","))].join("\n"),"text/csv");show()}
+/* 3. Planner */
+const plans=()=>state.plans.filter(p=>p.date===dateKey(new Date())).sort((a,b)=>a.start.localeCompare(b.start));
+register({id:"planner",name:"Day planner",sizes:["small","medium","large"],render(){const p=plans();return '<p class="muted">'+(p.length?Math.round(p.filter(x=>x.done).length/p.length*100):0)+'% complete</p>'+p.map(x=>'<div class="item plan planhandle" data-id="'+x.id+'"><div class="row"><label style="display:block"><input type="checkbox" '+(x.done?"checked":"")+' onchange="togglePlan(\''+x.id+'\',this.checked)"> '+esc(x.icon+" "+x.title)+'</label><button onclick="planForm(\''+x.id+'\')">Edit</button></div><small>'+esc(x.start+" – "+x.end)+'</small><div class="resizehandle" aria-label="Resize block"></div></div>').join("")+'<div class="actions"><button onclick="planForm()">＋ Block</button><button onclick="templatesView()">Templates</button></div>'},settings(){templatesView()},onTick(){const now=new Date().toTimeString().slice(0,5);document.querySelectorAll(".plan").forEach(el=>{const p=state.plans.find(x=>x.id===el.dataset.id);el.classList.toggle("active",!!p&&p.start<=now&&now<p.end)})}});
+function togglePlan(id,v){state.plans.find(x=>x.id===id).done=v;save();render()}
+function planForm(id){let p=state.plans.find(x=>x.id===id)||{title:"",start:"09:00",end:"10:00",icon:"✦",color:"#5264db",date:dateKey(new Date())};const d=modal("Time block",field("Title","title",p.title)+field("Start","start",p.start,"time")+field("End","end",p.end,"time")+field("Icon","icon",p.icon)+field("Color","color",p.color,"color")+field("Date","date",p.date,"date")+(id?'<button type="button" id="remove">Delete block</button>':""),f=>{if(f.get("end")<=f.get("start")){alert("End must follow start");return}state.plans=state.plans.filter(x=>x.id!==id);state.plans.push({...p,...Object.fromEntries(f),id:id||uid()})});if(id)d.querySelector("#remove").onclick=()=>{state.plans=state.plans.filter(x=>x.id!==id);save();d.close();render()}}
+function templatesView(){const d=modal("Planner templates",field("Template name","name","Workday")+'<button type="button" id="store">Save today as template</button>'+Object.keys(state.templates).map(n=>'<button type="button" class="load" data-name="'+esc(n)+'">Load '+esc(n)+'</button>').join(""));d.querySelector("#store").onclick=()=>{const n=d.querySelector("[name=name]").value.trim();if(!n)return;state.templates[n]=plans().map(p=>({...p}));save();d.close();templatesView()};d.querySelectorAll(".load").forEach(b=>b.onclick=()=>{state.plans.push(...state.templates[b.dataset.name].map(p=>({...p,id:uid(),date:dateKey(new Date()),done:false})));save();d.close();render()})}
+/* 4. Layout, settings and backups */
+function widgetSettings(i){const l=state.layout[i],w=WIDGET_REGISTRY[l.id];const d=modal(w.name+' layout','<label>Size<select name="size">'+opts(w.sizes,l.size)+'</select></label><label>Theme<select name="theme">'+opts(["Global",...themes],l.theme||"Global")+'</select></label><button type="button" id="specific">Widget settings</button>',f=>{l.size=f.get("size");l.theme=f.get("theme")==="Global"?"":f.get("theme")});d.querySelector("#specific").onclick=()=>{d.close();w.settings()}}
+function move(i,n){const j=i+n;if(j<0||j>=state.layout.length)return;[state.layout[i],state.layout[j]]=[state.layout[j],state.layout[i]];save();render()}
+function render(){appearance();$("#grid").innerHTML=state.layout.map((l,i)=>{if(l.hidden&&!editing)return "";const w=WIDGET_REGISTRY[l.id];if(!w)return "";return '<article class="card '+l.size+(editing?" jiggle":"")+'" data-index="'+i+'" '+(l.theme?'data-local="'+esc(l.theme)+'"':"")+'><div class="row cardhead"><h2>'+esc(w.name)+'</h2><button class="gear" onclick="widgetSettings('+i+')" aria-label="Widget settings">⚙</button></div>'+w.render()+(editing?'<div class="editrow"><button class="draghandle" aria-label="Drag to reorder">⠿</button><select aria-label="Widget size" onchange="state.layout['+i+'].size=this.value;save();render()">'+opts(w.sizes,l.size)+'</select><button onclick="move('+i+',-1)">←</button><button onclick="move('+i+',1)">→</button><button onclick="widgetSettings('+i+')">Resize</button><button onclick="state.layout['+i+'].hidden=!state.layout['+i+'].hidden;save();render()">'+(l.hidden?"Show":"Hide")+'</button><button onclick="state.layout.splice('+i+',1);save();render()" aria-label="Remove widget">×</button></div>':"")+'</article>'}).join("");renderMail();tick()}
+function tick(){$("#today").textContent=new Date().toLocaleDateString(undefined,{weekday:"long",month:"long",day:"numeric"});Object.values(WIDGET_REGISTRY).forEach(w=>w.onTick())}
+$("#edit").onclick=()=>{editing=!editing;$("#edit").textContent=editing?"Done":"Edit";render()};$("#add").onclick=()=>{const d=modal("Add widget",Object.values(WIDGET_REGISTRY).map(w=>'<button type="button" data-id="'+w.id+'">'+esc(w.name)+'</button>').join(""));d.querySelectorAll("[data-id]").forEach(b=>b.onclick=()=>{state.layout.push({id:b.dataset.id,size:"medium",theme:"",hidden:false});save();d.close();render()})};
+function download(name,data,type){const u=URL.createObjectURL(new Blob([data],{type})),a=document.createElement("a");a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}
+$("#backup").onclick=()=>{const d=modal("Backup",'<button type="button" id="export">Export JSON</button><label>Import JSON<input type="file" id="import" accept=".json,application/json"></label>');d.querySelector("#export").onclick=()=>download("dayspace.json",JSON.stringify(state,null,2),"application/json");d.querySelector("#import").onchange=async e=>{try{const v=JSON.parse(await e.target.files[0].text());if(!Array.isArray(v.layout)||!v.clock||!v.mail||!v.budget||!Array.isArray(v.plans)||!v.templates||!themes.includes(v.theme)||v.layout.some(l=>!WIDGET_REGISTRY[l.id]||!["small","medium","large"].includes(l.size)))throw Error();state=v;save();d.close();render()}catch{alert("Invalid dashboard backup")}}};
+/* 5. Mail presentation adapter */
+const mailCache={},mailStatus={};function renderMail(){const el=$("#mailbody");if(!el)return;const c=mailCache[tab],status=mailStatus[tab]||"";el.innerHTML='<div class="tabs">'+["a","b"].map((a,i)=>'<button aria-selected="'+(a===tab)+'" onclick="tab=\''+a+'\';renderMail()">'+esc(state.mail.labels[i])+'</button>').join("")+'</div>'+(c?'<p class="muted">'+esc(c.email)+'</p><div class="big">'+esc(c.unread)+'</div><small>Unread</small>'+c.messages.map(m=>'<div class="item"><a href="'+esc(/^https:\/\/mail\.google\.com\//.test(m.url)?m.url:"#")+'" target="_blank" rel="noopener noreferrer"><strong>'+esc(m.from)+'</strong><br>'+esc(m.subject)+'</a><br><small>'+esc(m.date)+'</small></div>').join("")+(c.messages.length?"":"<p>No unread mail.</p>"):'<p class="muted">'+esc(status||"Signed out")+'</p>')+'<div class="actions"><button onclick="mailRefresh()">'+(c?"Refresh":"Connect")+'</button>'+(c?'<button onclick="mailDisconnect()">Disconnect</button>':"")+'</div><p class="notice">Read-only mail. Dashboard backups exclude messages.</p>'}
+async function mailRefresh(){mailStatus[tab]="Mail integration unavailable";renderMail()}
+function mailDisconnect(){delete mailCache[tab];renderMail()}
+/* 6. Empty template: register a new object, add defaults and optional settings.
+register({id:"notes",name:"Notes",sizes:["small","medium","large"],
+render(){return "<p>Notes</p>"},settings(){},onTick(){}});
+*/
+
+/* Pointer gestures and Android history */
+let gesture=null,hold=null,held=false,installPrompt=null;
+document.addEventListener("contextmenu",e=>{if(e.target.closest(".card"))e.preventDefault()});
+function setEdit(v){editing=v;$("#edit").textContent=v?"Done":"Edit";render()}
+$("#edit").onclick=()=>{if(!editing)history.pushState({edit:true},"","#edit");else if(history.state?.edit){history.back();return}setEdit(!editing)};
+document.addEventListener("pointerdown",e=>{
+ if(e.button!==0)return;
+ const card=e.target.closest(".card");if(!card)return;
+ const plan=e.target.closest(".plan");
+ if(plan&&!e.target.closest("button,input,select")){
+   const p=state.plans.find(x=>x.id===plan.dataset.id);
+   if(!p)return;
+   gesture={kind:e.target.closest(".resizehandle")?"resize":"plan",el:plan,p,id:e.pointerId,y:e.clientY,start:p.start,end:p.end,moved:false};
+   plan.setPointerCapture(e.pointerId);return;
+ }
+ if(editing&&e.target.closest(".draghandle")){
+   gesture={kind:"card",el:card,id:e.pointerId,y:e.clientY,x:e.clientX,index:+card.dataset.index,moved:false};
+   card.setPointerCapture(e.pointerId);return;
+ }
+ if(!editing&&!e.target.closest("button,input,select,a")){
+   held=false;hold={x:e.clientX,y:e.clientY,t:setTimeout(()=>{held=true;history.pushState({edit:true},"","#edit");setEdit(true)},500)};
+ }
+});
+const minutes=t=>{const [h,m]=t.split(":").map(Number);return h*60+m};
+const timeString=n=>String(Math.floor(n/60)).padStart(2,"0")+":"+String(n%60).padStart(2,"0");
+document.addEventListener("pointermove",e=>{
+ if(hold&&Math.hypot(e.clientX-hold.x,e.clientY-hold.y)>10){clearTimeout(hold.t);hold=null}
+ if(!gesture||gesture.id!==e.pointerId)return;
+ const g=gesture,dy=e.clientY-g.y;
+ if(Math.abs(dy)>5||Math.abs(e.clientX-(g.x??e.clientX))>5)g.moved=true;
+ if(!g.moved)return;
+ e.preventDefault();
+ if(g.kind==="card"){g.el.style.translate="0 "+dy+"px";g.el.style.zIndex=5;return}
+ const delta=Math.round(dy/24)*15, a=minutes(g.start),b=minutes(g.end);
+ if(g.kind==="resize"){g.p.end=timeString(Math.max(a+15,Math.min(1425,b+delta)))}
+ else{const shift=Math.max(-a,Math.min(1425-b,delta));g.p.start=timeString(a+shift);g.p.end=timeString(b+shift)}
+ g.el.querySelector("small").textContent=g.p.start+" – "+g.p.end;
+},{passive:false});
+function endGesture(e){
+ if(hold){clearTimeout(hold.t);hold=null}
+ if(!gesture||gesture.id!==e.pointerId)return;
+ const g=gesture;gesture=null;
+ if(g.kind==="card"){
+   g.el.style.translate="";g.el.style.zIndex="";
+   if(g.moved){const target=document.elementFromPoint(e.clientX,e.clientY)?.closest(".card");if(target){const to=+target.dataset.index;if(to!==g.index){const [item]=state.layout.splice(g.index,1);state.layout.splice(to,0,item)}}save();render()}
+ }else if(g.moved){save();render()}else if(g.kind==="plan"){planForm(g.p.id)}
+}
+document.addEventListener("pointerup",endGesture);document.addEventListener("pointercancel",endGesture);
+document.addEventListener("click",e=>{if(held){held=false;e.preventDefault();e.stopPropagation()}},true);
+const dialog=$("#dialog"),originalShow=dialog.showModal.bind(dialog);
+dialog.showModal=()=>{if(!history.state?.modal)history.pushState({modal:true,edit:editing},"","#dialog");originalShow()};
+dialog.addEventListener("close",()=>{if(history.state?.modal)history.back()});
+window.addEventListener("popstate",()=>{
+ if(dialog.open)dialog.close();
+ if(editing&&!history.state?.edit)setEdit(false);
+});
+window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();installPrompt=e;$("#install").hidden=false});
+$("#install").onclick=async()=>{if(!installPrompt)return;await installPrompt.prompt();installPrompt=null;$("#install").hidden=true};
+window.addEventListener("appinstalled",()=>{$("#install").hidden=true;installPrompt=null});
+
+appearance();render();setInterval(tick,1000);
+if("serviceWorker" in navigator && location.protocol!=="file:")navigator.serviceWorker.register("./sw.js").catch(console.warn);
+</script></body></html>
